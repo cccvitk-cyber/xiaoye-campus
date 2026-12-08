@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小葉 AI 校園助理｜大葉大學 我的AI智慧校園競賽</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo">🌿</div>
+      <div class="brand">
+        <h1>小葉 AI 校園助理</h1>
+        <p>一句話，搞定校園大小事｜示範原型</p>
+      </div>
+      <nav class="tabs">
+        <button class="tab on" data-view="chat">💬 學生端</button>
+        <button class="tab" data-view="board">📋 行政看板</button>
+      </nav>
+    </header>
+
+    <!-- 學生端 -->
+    <section class="panel on" data-panel="chat">
+      <div class="chat-wrap">
+        <div class="today" id="todayCard"></div>
+        <div class="chat-scroll" id="chatScroll"></div>
+        <div class="composer">
+          <input id="msgInput" type="text" placeholder="試試：明天下午有空教室嗎？／教室冷氣壞了" autocomplete="off" />
+          <button class="mic" id="micBtn" title="按一下說話">🎤</button>
+          <button class="send" id="sendBtn" title="送出">➤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 行政看板 -->
+    <section class="panel" data-panel="board">
+      <div class="board">
+        <div class="stats">
+          <div class="stat blue"><div class="n" id="stTotal">0</div><div class="l">總工單</div></div>
+          <div class="stat amber"><div class="n" id="stOpen">0</div><div class="l">待處理</div></div>
+          <div class="stat violet"><div class="n" id="stDoing">0</div><div class="l">處理中</div></div>
+          <div class="stat green"><div class="n" id="stDone">0</div><div class="l">已完成</div></div>
+          <div class="stat red"><div class="n" id="stHi">0</div><div class="l">高優先級</div></div>
+        </div>
+
+        <div class="board-tools">
+          <button class="btn ai" id="genReport">📑 生成 AI 洞察報告</button>
+          <button class="btn ghost small" id="resetData">🗑️ 清空示範資料</button>
+        </div>
+
+        <div class="insight">
+          <div class="panel-card">
+            <h3>📊 工單類別分布</h3>
+            <div id="catChart"></div>
+          </div>
+          <div class="panel-card">
+            <h3>🏢 樓層故障熱區</h3>
+            <div id="rankList"></div>
+          </div>
+        </div>
+
+        <div class="wo-card">
+          <h3>📋 維修工單（依優先級排序）</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>工單號</th><th>位置</th><th>類別</th><th>描述</th><th>優先</th><th>狀態</th><th>照片</th>
+              </tr>
+            </thead>
+            <tbody id="woBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 報修彈窗 -->
+  <div class="modal-mask" id="repairMask">
+    <form class="modal" id="repairForm">
+      <h3>🔧 我要報修</h3>
+      <p class="hint">選位置、拍一張、描述一下，AI 會自動判斷類別與優先級。</p>
+      <div class="field">
+        <label>哪一棟</label>
+        <select id="rpBuilding"></select>
+      </div>
+      <div class="field">
+        <label>哪一間</label>
+        <select id="rpRoom"></select>
+        <button type="button" class="btn ghost small" id="rpPickMap" style="margin-top:8px">🗺️ 在地圖上選位置（AI 閉環）</button>
+      </div>
+      <div class="field">
+        <label>狀況描述</label>
+        <textarea id="rpDesc" placeholder="例如：冷氣不冷，教室很悶；或水龍頭一直漏水"></textarea>
+      </div>
+      <div class="field">
+        <label>現場照片</label>
+        <input type="file" id="rpPhoto" accept="image/*" hidden />
+        <div class="upload" id="uploadBox">📷 點一下拍／選一張照片（選填）</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="repairCancel">取消</button>
+        <button type="submit" class="btn pri">送出報修</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 校園地圖彈窗 -->
+  <div class="modal-mask" id="mapMask">
+    <div class="modal map-modal">
+      <div class="map-head">
+        <h3>🗺️ 校園地圖</h3>
+        <div class="map-tabs" id="mapTabs"></div>
+        <button type="button" class="x" id="mapClose" aria-label="關閉">✕</button>
+      </div>
+      <div class="map-body">
+        <div class="map-floors" id="mapFloors"></div>
+        <aside class="map-side">
+          <div class="map-legend">
+            <span><i class="lg free"></i>現在空堂</span>
+            <span><i class="lg busy"></i>使用中</span>
+            <span><i class="lg fault"></i>有未完工單</span>
+          </div>
+          <div class="map-detail" id="mapDetail">點一間教室，看它的課表與狀態。</div>
+        </aside>
+      </div>
+      <div class="map-foot" id="mapFoot">※ 平面圖為示範配置，正式版可接校園 GIS。</div>
+    </div>
+  </div>
+
+  <!-- AI 洞察報告彈窗 -->
+  <div class="modal-mask" id="reportMask">
+    <div class="modal report-modal">
+      <div class="map-head">
+        <h3>📑 AI 洞察報告</h3>
+        <button type="button" class="x" id="reportClose" aria-label="關閉">✕</button>
+      </div>
+      <div class="report-body" id="reportBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="reportCopy">複製報告</button>
+        <button type="button" class="btn pri" id="reportOk">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

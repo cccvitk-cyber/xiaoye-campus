@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>小葉 AI 校園助理｜簡報</title>
+  <style>
+    @page { size: 297mm 167mm; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif; color: #243449; }
+    .slide {
+      width: 297mm; height: 167mm; padding: 13mm 16mm; page-break-after: always;
+      display: flex; flex-direction: column; position: relative; overflow: hidden; background: #fff;
+    }
+    .slide:last-child { page-break-after: auto; }
+    .kicker { font-size: 9pt; color: #64748b; letter-spacing: .12em; }
+    h1 { font-size: 34pt; color: #0b2447; font-weight: 800; letter-spacing: .01em; line-height: 1.15; }
+    h1 span { color: #1d4ed8; }
+    h2 { font-size: 20pt; color: #0b2447; font-weight: 800; margin-bottom: 6mm; }
+    h3 { font-size: 13pt; color: #1d4ed8; font-weight: 700; margin-bottom: 2mm; }
+    p { font-size: 12pt; line-height: 1.7; color: #334155; }
+    .lead { font-size: 14pt; color: #334155; margin-top: 4mm; }
+    .row { display: flex; gap: 10mm; flex: 1; align-items: center; }
+    .col { flex: 1; }
+    .cover { background: linear-gradient(150deg, #071a33 0%, #0b2447 55%, #13386e 100%); color: #fff; justify-content: center; }
+    .cover h1 { color: #fff; font-size: 46pt; }
+    .cover h1 span { color: #60a5fa; }
+    .cover .lead { color: #bfdbfe; font-size: 16pt; }
+    .cover .badge { display: inline-block; margin-top: 8mm; border: 1px solid #3b82f6; color: #bfdbfe; border-radius: 999px; padding: 3mm 7mm; font-size: 11pt; }
+    .cover .dept { position: absolute; bottom: 13mm; font-size: 10pt; color: #93c5fd; letter-spacing: .08em; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; }
+    .card { border: 1px solid #e2e8f0; border-radius: 5mm; padding: 7mm; background: #f8fafc; }
+    .card .big { font-size: 26pt; font-weight: 800; color: #1d4ed8; line-height: 1.2; }
+    .card .t { font-size: 12pt; font-weight: 700; color: #0b2447; margin-top: 3mm; }
+    .card .d { font-size: 10.5pt; color: #475569; line-height: 1.6; margin-top: 2mm; }
+    .flow { display: flex; align-items: center; gap: 4mm; margin-top: 8mm; }
+    .step { flex: 1; border-top: 3px solid #1d4ed8; border-radius: 4mm; background: #f8fafc; border-left: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 6mm; }
+    .step .n { font-size: 9pt; color: #64748b; }
+    .step .t { font-size: 14pt; font-weight: 800; color: #0b2447; margin-top: 2mm; }
+    .step .d { font-size: 10pt; color: #475569; line-height: 1.55; margin-top: 2mm; }
+    .arrow { font-size: 24pt; color: #1d4ed8; font-weight: 800; }
+    img.shot { border: 1px solid #dbe5f1; border-radius: 3mm; width: 100%; }
+    ul { padding-left: 6mm; margin-top: 4mm; }
+    li { font-size: 12.5pt; line-height: 1.75; color: #334155; margin-bottom: 1.5mm; }
+    li b { color: #0b2447; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+    .foot { position: absolute; left: 16mm; right: 16mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #94a3b8; }
+    .num { font-size: 80pt; font-weight: 800; color: #1d4ed8; line-height: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- 1 封面 -->
+  <div class="slide cover">
+    <div class="kicker" style="color:#93c5fd">大葉大學 D∞ 學院 · 「我的 AI 智慧校園」創新應用競賽</div>
+    <h1 style="margin-top:6mm">小葉 <span>AI</span> 校園助理</h1>
+    <div class="lead">一句話，搞定校園大小事</div>
+    <div class="badge">提案 ＋ 可運行原型</div>
+    <div class="dept">學生端對話助理 × 行政端戰情看板 × 貫穿兩端的資料</div>
+  </div>
+
+  <!-- 2 痛點 -->
+  <div class="slide">
+    <div class="kicker">01 · 問題</div>
+    <h2>校園的「小事」正在吃掉時間</h2>
+    <div class="grid3">
+      <div class="card"><div class="num">15 min</div><div class="t">找一間沒課的教室</div><div class="d">繞校園、一間一間看門上的課表</div></div>
+      <div class="card"><div class="num">0 則</div><div class="t">報修後的狀態</div><div class="d">送出去就石沉大海，只能再報一次</div></div>
+      <div class="card"><div class="num">6 個</div><div class="t">要查的網站</div><div class="d">請假、選課、圖書館、餐廳……各自為政</div></div>
+    </div>
+    <p style="margin-top:9mm">缺的不是「有沒有系統」——校務系統功能完整但入口複雜，LINE 群組即時但不可查找。<br><b style="color:#0b2447">缺的是一個「用一句話就能把任務完成、而且行政端也接得住」的地方。</b></p>
+    <div class="foot"><span>小葉 AI 校園助理</span><span>02</span></div>
+  </div>
+
+  <!-- 3 解法 -->
+  <div class="slide">
+    <div class="kicker">02 · 解法</div>
+    <h2>一句話 → 一張工單 → 一次改善</h2>
+    <div class="flow">
+      <div class="step"><div class="n">① 學生端</div><div class="t">說一句話</div><div class="d">不用選單、不用找網址；打字或直接說</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">② AI 理解</div><div class="t">判斷與分類</div><div class="d">意圖、12 類報修、信心度、危急自動升級</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">③ 行政端</div><div class="t">接得住</div><div class="d">即時工單、狀態流轉、樓層熱區</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">④ 資料回流</div><div class="t">越用越聰明</div><div class="d">同類重複故障主動提醒、AI 洞察報告</div></div>
+    </div>
+    <p style="margin-top:8mm">這不是「聊天機器人」加「後台」，而是<b style="color:#0b2447">同一個任務的兩端</b>：學生送出的是需求，行政看到的是可處理、可追蹤、可分析的工單。</p>
+    <div class="foot"><span>小葉 AI 校園助理</span><span>03</span></div>
+  </div>
+
+  <!-- 4 學生端 -->
+  <div class="slide">
+    <div class="kicker">03 · 學生端</div>
+    <h2>打開就是「今天」</h2>
+    <div class="row">
+      <div class="col" style="flex:1.55"><img class="shot" src="shot-v2-chat.png" alt="學生端" /></div>
+      <div class="col">
+        <ul>
+          <li><b>下一節課：</b>不用自己算，開場就知道</li>
+          <li><b>三則公告：</b>重要／競賽／提醒分色</li>
+          <li><b>一句話輸入框：</b>打字或按麥克風說</li>
+          <li><b>AI 洞察：</b>主動提醒「有高優先級待處理」</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>小葉 AI 校園助理</span><span>04</span></div>
+  </div>
+
+  <!-- 5 報修 -->
+  <div class="slide">
+    <div class="kicker">04 · 報修</div>
+    <h2>30 秒開一張「看得見的 AI」工單</h2>
+    <div class="row">
+      <div class="col" style="flex:1.55"><img class="shot" src="shot-v2-chat.png" alt="報修回執" /></div>
+      <div class="col">
+        <ul>
+          <li><b>一句話開單：</b>「教室冷氣壞了」</li>
+          <li><b>AI 分類＋信心度：</b>冷氣 87%，錯了可以修</li>
+          <li><b>危急自動升級：</b>受困、漏電、冒煙 → 高</li>
+          <li><b>熱區提示：</b>同棟同類重複出現就標記</li>
+          <li><b>可拍照片：</b>行政端看得到現場</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>小葉 AI 校園助理</span><span>05</span></div>
+  </div>
+
+  <!-- 6 地圖 -->
+  <div class="slide">
+    <div class="kicker">05 · 校園地圖</div>
+    <h2>哪一間空、哪一間壞，一眼看懂</h2>
+    <div class="row">
+      <div class="col" style="flex:1.55"><img class="shot" src="shot-map.png" alt="校園地圖" /></div>
+      <div class="col">
+        <ul>
+          <li><b>三種顏色：</b>空堂（綠）、使用中（灰）、有未完工單（紅）</li>
+          <li><b>熱區紅框：</b>A101 已有 2 件工單</li>
+          <li><b>點教室：</b>樓層、座位數、待修項目</li>
+          <li><b>報修可直接在地圖上選位</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>小葉 AI 校園助理</span><span>06</span></div>
+  </div>
+
+  <!-- 7 行政端 -->
+  <div class="slide">
+    <div class="kicker">06 · 行政端</div>
+    <h2>從「被動接單」到「主動發現」</h2>
+    <div class="two">
+      <div><img class="shot" src="shot-v2-board.png" alt="看板" /></div>
+      <div><img class="shot" src="shot-report.png" alt="洞察報告" /></div>
+    </div>
+    <p style="margin-top:6mm">五格統計、類別分布、樓層熱區；工單一鍵流轉，狀態同步回報學生。<b style="color:#0b2447">一鍵生成 AI 洞察報告</b>：完成率、熱區、建議先派哪張單——可直接貼進群組或公文。</p>
+    <div class="foot"><span>小葉 AI 校園助理</span><span>07</span></div>
+  </div>
+
+  <!-- 8 技術 -->
+  <div class="slide">
+    <div class="kicker">07 · 技術</div>
+    <h2>為什麼先用規則式？</h2>
+    <div class="grid3">
+      <div class="card"><div class="t">可解釋</div><div class="d">每張工單都看得到類別、信心度與升級理由；行政不需懂機器學習也能解釋。</div></div>
+      <div class="card"><div class="t">可離線</div><div class="d">純前端、零依賴、零安裝；評審現場雙擊就能跑，不怕斷網。</div></div>
+      <div class="card"><div class="t">可升級</div><div class="d">意圖辨識與報修分類是一層薄薄的規則；換成 LLM API 就能自由對話。</div></div>
+    </div>
+    <p style="margin-top:8mm">架構：<b style="color:#0b2447">［學生端對話］→［意圖辨識］→［領域引擎］→［資料層］↔［行政端看板］</b>；資料層示範用 localStorage，正式版改接校內 API，兩端邏輯不變。</p>
+    <p style="margin-top:3mm">驗證：<b style="color:#0b2447">41 項自動化測試</b>（查詢、報修、狀態流轉、地圖、報告）每次改版重跑。</p>
+    <div class="foot"><span>小葉 AI 校園助理</span><span>08</span></div>
+  </div>
+
+  <!-- 9 落地 -->
+  <div class="slide">
+    <div class="kicker">08 · 落地</div>
+    <h2>三個月試點，數字說話</h2>
+    <div class="grid3">
+      <div class="card"><div class="big">5–10 分 → 30 秒</div><div class="t">找空教室</div></div>
+      <div class="card"><div class="big">3–5 分 → 30 秒</div><div class="t">建立報修單</div></div>
+      <div class="card"><div class="big">−50%</div><div class="t">行政重複詢問</div></div>
+    </div>
+    <ul style="margin-top:8mm">
+      <li><b>第 1 個月：</b>與圖資處、總務處確認資料接口，選資工系與圖書館試點。</li>
+      <li><b>第 2 個月：</b>50 位志願學生上線，行政端同步看看板。</li>
+      <li><b>第 3 個月：</b>收集數據與回饋，調整規則，評估擴大至全校。</li>
+    </ul>
+    <div class="foot"><span>小葉 AI 校園助理</span><span>09</span></div>
+  </div>
+
+  <!-- 10 收尾 -->
+  <div class="slide cover">
+    <h1 style="font-size:38pt">一句話、一張工單、一次改善。</h1>
+    <div class="lead" style="margin-top:6mm">讓 AI 走進校園，讓每個問題都有智慧解方。</div>
+    <div class="badge">小葉 AI 校園助理 · 謝謝</div>
+    <div class="dept">交付：可運行原型 ＋ 12 頁提案書 ＋ 3 分鐘演示腳本</div>
+  </div>
+
+</body>
+</html>

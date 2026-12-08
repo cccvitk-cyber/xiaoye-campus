@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1400px; height: 540px; padding: 28px 46px 22px;
+    background: linear-gradient(155deg, #eef6ff 0%, #f2fbf7 60%, #eaf4ff 100%);
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; color: #1f2a44;
+    overflow: hidden;
+  }
+  .head { display: flex; align-items: baseline; gap: 14px; }
+  h1 { font-size: 30px; letter-spacing: 1px; }
+  .sub { color: #5a6b85; font-size: 14px; margin-top: 8px; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 24px; }
+  .node {
+    flex: 1; background: #fff; border-radius: 16px; padding: 16px 16px 14px;
+    box-shadow: 0 8px 24px rgba(30, 64, 175, .09); border-top: 4px solid #1d4ed8;
+    display: flex; flex-direction: column;
+  }
+  .node .step { font-size: 11px; color: #1d4ed8; font-weight: 700; letter-spacing: 1px; }
+  .node h3 { font-size: 16px; margin: 5px 0 10px; }
+  .bubble {
+    background: #1d4ed8; color: #fff; border-radius: 12px 12px 4px 12px;
+    padding: 9px 12px; font-size: 14px; line-height: 1.5; align-self: flex-end;
+  }
+  .hint { font-size: 12px; color: #5a6b85; margin-top: 8px; line-height: 1.6; }
+  .pill { display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    border-radius: 999px; padding: 2px 9px; font-size: 11.5px; margin: 3px 4px 0 0; font-weight: 700; }
+  .pill.warn { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .wo { border: 1px solid #dbe4f0; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.7; background: #fbfdff; }
+  .wo b { color: #1d4ed8; }
+  .flow-arrow { width: 54px; display: grid; place-items: center; font-size: 26px; color: #1d4ed8; flex: none; }
+  .foot {
+    margin-top: 26px; display: flex; align-items: center; gap: 12px;
+    background: #1f2a44; color: #fff; border-radius: 14px; padding: 14px 22px; font-size: 15px;
+  }
+  .foot b { color: #7dd3fc; }
+  .loop { margin-left: auto; background: #0f9d58; color: #fff; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>一句話，從學生到行政</h1>
+    <div class="sub">小葉如何把一次「舉手之勞」，變成可追蹤、可改善的資料</div>
+  </div>
+
+  <div class="flow">
+    <div class="node">
+      <div class="step">① 學生端</div>
+      <h3>說一句話</h3>
+      <div class="bubble">教室冷氣壞了</div>
+      <div class="hint">不用選單、不用找網址<br>會打字就會用</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="node" style="border-top-color:#7c3aed">
+      <div class="step" style="color:#7c3aed">② 小葉．AI 理解</div>
+      <h3>判斷與分類</h3>
+      <div>
+        <span class="pill">意圖：報修</span>
+        <span class="pill">類別：冷氣</span>
+        <span class="pill">信心度 96%</span>
+        <span class="pill warn">優先級：中</span>
+      </div>
+      <div class="hint">危急詞（受困、漏電、冒煙）<br>自動升級為「高」</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="node" style="border-top-color:#0891b2">
+      <div class="step" style="color:#0891b2">③ 行政端</div>
+      <h3>接得住</h3>
+      <div class="wo">
+        <b>WT-20261205-0509-245</b><br>
+        工學院大樓 A101｜冷氣<br>
+        待處理 → 處理中 → 已完成
+      </div>
+      <div class="hint">看板即時、狀態透明<br>不再「送出後石沉大海」</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="node" style="border-top-color:#0f9d58">
+      <div class="step" style="color:#0f9d58">④ 資料回流</div>
+      <h3>越用越聰明</h3>
+      <div class="wo">
+        A 棟冷氣 <b>3 天 2 次</b><br>
+        → 自動標記熱區<br>
+        → 下次主動提醒巡檢
+      </div>
+      <div class="hint">報修不是終點<br>是發現問題的起點</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>🌿 一句話 <b>→</b> 一張工單 <b>→</b> 一次改善</span>
+    <span class="loop">雙端閉環</span>
+  </div>
+</body>
+</html>
